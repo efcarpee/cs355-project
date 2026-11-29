@@ -1,0 +1,15 @@
+# Build artifacts
+*.o
+*.obj
+*.exe
+*.out
+a.out
+
+# Debug files
+*.dSYM/
+*.pdb
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
