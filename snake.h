@@ -3,8 +3,16 @@
 
 #define ROWS 20
 #define COLS 20
-#define MAX_LENGTH (ROWS * COLS)
 #define INITIAL_LENGTH 3
+#define MAX_LENGTH (ROWS * COLS)
+
+// Possible movement directions
+typedef enum {
+    UP,
+    DOWN,
+    LEFT,
+    RIGHT
+} Direction;
 
 // Structure used to store coordinates
 typedef struct {
@@ -14,9 +22,9 @@ typedef struct {
 
 // Structure used to store snake information
 typedef struct {
-    Position body[MAX_LENGTH];
-    int length;
-    int direction;
+    Position body[MAX_LENGTH];  // body[0] is the head
+    int length;                 // Current length
+    Direction direction;        // Current direction
 } Snake;
 
 // Function prototypes
