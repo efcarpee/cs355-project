@@ -9,7 +9,7 @@ int main (void) {
 
   Snake snake;
 
-position food;
+Position food;
 
 initialize_snake(&snake);
 
@@ -32,7 +32,7 @@ if(snake.length == INITIAL_LENGTH &&
 
         }else {
      printf("Direction test failed\n");
-
+        }
 
 
 generate_food(&snake, &food);
@@ -48,7 +48,7 @@ generate_food(&snake, &food);
 
     }
 
-    food.raw=0;
+    food.row=0;
     food.col=0;
 
 
@@ -63,34 +63,30 @@ generate_food(&snake, &food);
     } else{
     printf("movement failed\n");
 
+    }
+
     food.row = snake.body[0].row;
     food.col = snake.body[0].col +1;
 
           move_snake(&snake, &food);
         
-}
     if (snake.length == INITIAL_LENGTH +1) { 
       
-      Printf( "Growth passed\n");
+      printf( "Growth passed\n");
   } else {
       printf("Growth failed\n");
 
   }
 
   snake.body[0].col = BOARD_COLS -1;
+   
     if (move_snake(&snake, &food) == LOST) {
-
-      printf("Wall colliosion passed\n");
+        printf("Wall collision passed\n");
+    } else {
+        printf("Wall collision failed\n");
     }
-    else{
-      
-      printf("Wall colliosion  failed\n");
 
-return 0;
-
-    }
+    return 0;
+}
       
     
-
-
-
