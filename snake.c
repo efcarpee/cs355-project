@@ -5,6 +5,8 @@
 #include "snake.h"
 #include <stdlib.h>
 
+
+// Author: Jason Gomes
 // Initialize the snake in the center of the board.
 void initialize_snake(Snake *snake) {
     snake->length = INITIAL_LENGTH;
@@ -27,6 +29,7 @@ void change_direction(Snake *snake, Direction direction) {
     snake->direction = direction;
 }
 
+// Author: Jason Gomes
 //Check whether a position overlaps the snake's body.
 static int on_snake(const Snake *snake, Position position, int segments) {
     for (int i = 0; i < segments; i++) {
@@ -38,6 +41,7 @@ static int on_snake(const Snake *snake, Position position, int segments) {
     return 0;
 }
 
+// Author: Jason Gomes
 // Place food on a randomly chosen empty cell.
 int generate_food(const Snake *snake, Position *food) {
     if (snake->length >= MAX_LENGTH) {
@@ -52,6 +56,7 @@ int generate_food(const Snake *snake, Position *food) {
     return 1;
 }
 
+// Author: Jason Gomes
 // Advance one step, check collisions, and grow if needed.
 GameStatus move_snake(Snake *snake, Position *food) {
     Position next = snake->body[0];
