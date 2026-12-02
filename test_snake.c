@@ -44,7 +44,7 @@ generate_food(&snake, &food);
 
     } else {
       
-      printf("food generation failed \n");
+      printf("food generation failed\n");
 
     }
 
@@ -78,7 +78,7 @@ generate_food(&snake, &food);
   }
 
   snake.body[0].col = BOARD_COLS -1;
-    if (move_snake(&snake, &food) -- LOST) {
+    if (move_snake(&snake, &food) == LOST) {
 
       printf("Wall colliosion passed\n");
     }
