@@ -28,3 +28,7 @@ int main(void) {
     endwin();
     return 0;
 }
+
+// Author: Jason and Francois
+// Deamo 
+
