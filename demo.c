@@ -5,15 +5,19 @@
 #include "snake.h"
 
 // Jason and Francois - Initialize the game interface.
+
+//Function prototype 
+int keyboard_input(Snake *snake);
 int main(void) {
     initscr();
     noecho();
     cbreak();
     curs_set(0);
+    keypad(stdscr, TRUE);
 
-    if (LINES < BOARD_ROWS + 2 || COLS < BOARD_COLS + 2) {
+    if (LINES < BOARD_ROWS + 4 || COLS < BOARD_COLS + 2) {
         endwin();
-        fprintf(stderr, "Resize the terminal to at least 22 rows and columns.\n");
+        fprintf(stderr, "Resize the terminal to at least 24 rows and 22 columns.\n");
         return 1;
     }
 
@@ -54,9 +58,53 @@ int main(void) {
     // Francois - Draw the food.
     mvaddch(food.row + 1, food.col + 1, '*');
 
-    refresh();
-    getch();
+    // Francois - Read keyboard input until the player quits.
+    while (1) {
+        mvprintw(BOARD_ROWS + 2, 0,
+                "Direction: %d", snake.direction);
+
+        mvprintw(BOARD_ROWS + 3, 0,
+                "Arrow keys | q: quit");
+
+        refresh();
+
+        if (keyboard_input(&snake) == 0) {
+            break;
+        }
+    }
+
     endwin();
+    return 0;
 
     return 0;
+}
+// Francois - Handle keyboard input and change the snake's direction.
+int keyboard_input(Snake *snake) {
+    int ch = getch();
+
+    switch (ch) {
+        case KEY_UP:
+            change_direction(snake, UP);
+            break;
+
+        case KEY_DOWN:
+            change_direction(snake, DOWN);
+            break;
+
+        case KEY_LEFT:
+            change_direction(snake, LEFT);
+            break;
+
+        case KEY_RIGHT:
+            change_direction(snake, RIGHT);
+            break;
+
+        case 'q':
+            return 0;
+
+        default:
+            break;
+    }
+
+    return 1;
 }
