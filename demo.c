@@ -4,7 +4,7 @@
 #include <time.h>
 #include "snake.h"
 
-// Jason and Francois - Initialize the game interface.
+// Francois - Initialize the game interface.
 //Function prototype declaration 
 int keyboard_input(Snake *snake);
 void draw_board(void);
@@ -12,7 +12,7 @@ void draw_snake(const Snake *snake, int colors);
 void draw_food(Position food, int colors);
 void draw_status(const Snake *snake);
 void draw_result(GameStatus status, const Snake *snake);
-// Jason and Francois - Initialize and run the game.
+// Francois - Initialize and run the game.
 int main(void) {
     initscr();
     noecho();
@@ -30,8 +30,8 @@ int main(void) {
     int colors = 0;
     if (has_colors() && start_color() != ERR && COLOR_PAIRS >= 4) {
         if (init_pair(1, COLOR_CYAN, COLOR_BLACK) != ERR &&
-            init_pair(2, COLOR_GREEN, COLOR_BLACK) != ERR &&
-            init_pair(3, COLOR_RED, COLOR_BLACK) != ERR) {
+            init_pair(2, COLOR_BLUE, COLOR_BLACK) != ERR &&
+            init_pair(3, COLOR_WHITE, COLOR_BLACK) != ERR) {
             colors = 1;
         }
     }
